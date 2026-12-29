@@ -215,7 +215,8 @@ export const INDUSTRIES = [
     h1: "Website design for landscaping companies",
     intro:
       "Landscaping is visual work, and your website should show it. We build photo-led websites that let homeowners picture their finished yard and make it easy to request a consultation.",
-    image: "aerial",
+    image: null,
+    graphic: "landscaping",
     needs: [
       ["Project galleries", "Organize work by patios, planting, lighting and maintenance so homeowners find what they want."],
       ["Seasonal services", "Highlight spring cleanups, mowing plans and fall services at the right time of year."],
@@ -240,7 +241,8 @@ export const INDUSTRIES = [
     h1: "Website design for construction contractors",
     intro:
       "Commercial clients and homeowners both want proof before they call a contractor. We build websites that lead with your credentials, your process and your finished projects.",
-    image: "saw",
+    image: null,
+    graphic: "construction",
     needs: [
       ["Credentials up front", "Licensing, insurance and safety commitments visible within seconds."],
       ["Project portfolio", "Case studies by project type, with scope, timeline and photos."],
@@ -291,7 +293,8 @@ export const INDUSTRIES = [
     h1: "Website design for painting contractors",
     intro:
       "Painting is about care and detail, and your website should feel the same. We build polished sites with before and after galleries and a simple way to book an estimate.",
-    image: "after",
+    image: null,
+    graphic: "painting",
     needs: [
       ["Before and after comparisons", "Interactive comparisons that show the difference your crew makes."],
       ["Interior and exterior paths", "Separate pages so each customer finds relevant work quickly."],
@@ -342,7 +345,8 @@ export const INDUSTRIES = [
     h1: "Website design for home improvement and remodeling companies",
     intro:
       "Homeowners planning a kitchen, bath or exterior project are making a big decision. We build premium websites that show your craftsmanship and guide them toward a consultation.",
-    image: "golden",
+    image: null,
+    graphic: "home",
     needs: [
       ["Project showcases", "Kitchens, baths, exteriors and additions presented like a design portfolio."],
       ["Guided consultation requests", "Questions that qualify the project before the first call."],

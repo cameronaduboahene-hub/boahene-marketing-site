@@ -274,6 +274,10 @@ const serviceCards = (list = SERVICES, h = "h3") =>
     .join("")}</ul>`;
 
 const GFX = {
+  landscaping: '<svg viewBox="0 0 120 64"><path d="M4 56h112" class="ln"/><ellipse cx="34" cy="24" rx="16" ry="16"/><path d="M34 40v16M34 46l-6-5M34 44l6-5" class="ln"/><path d="M58 56a10 10 0 0 1 20 0z"/><path d="M76 56a12 12 0 0 1 24 0z"/><ellipse cx="98" cy="14" rx="6" ry="6"/><path d="M98 3v3M98 22v3M87 14h3M106 14h3" class="ln"/></svg>',
+  construction: '<svg viewBox="0 0 120 64"><path d="M24 58V8M24 8h62M24 16 40 8M86 8v10" class="ln"/><path d="M24 8 14 18h10" class="ln"/><rect x="80" y="18" width="12" height="8" rx="1.5"/><rect x="52" y="34" width="26" height="24" rx="2"/><rect x="80" y="40" width="26" height="18" rx="2"/><path d="M60 40h10M60 46h10M88 46h10" class="ln"/><path d="M4 58h112" class="ln"/></svg>',
+  painting: '<svg viewBox="0 0 120 64"><rect x="10" y="8" width="54" height="16" rx="4"/><path d="M64 16h8v14H40v10" class="ln"/><rect x="35" y="40" width="10" height="20" rx="3"/><path d="M82 58V36a6 6 0 0 1 6-6h16a6 6 0 0 1 6 6v22z"/><path d="M82 42h28" class="ln"/><path d="M14 30c6 4 12 4 18 0" class="ln"/></svg>',
+  home: '<svg viewBox="0 0 120 64"><path d="M10 30 40 8l30 22"/><path d="M16 26v32h48V26"/><rect x="34" y="40" width="12" height="18" rx="1.5"/><rect x="22" y="32" width="9" height="8" rx="1"/><rect x="50" y="32" width="9" height="8" rx="1"/><path d="M84 54 104 34" class="ln"/><path d="M98 24l12 12-6 6-12-12z"/><path d="M4 58h112" class="ln"/></svg>',
   truck: '<svg viewBox="0 0 120 64"><rect x="4" y="12" width="70" height="38" rx="4"/><path d="M74 24h22l16 14v12H74z"/><circle cx="26" cy="54" r="8"/><circle cx="92" cy="54" r="8"/><path d="M14 22h22M14 30h34M14 38h18" class="ln"/></svg>',
   hvac: '<svg viewBox="0 0 120 64"><rect x="6" y="6" width="62" height="52" rx="5"/><circle cx="37" cy="32" r="17"/><path d="M37 15v34M20 32h34M25 20l24 24M49 20 25 44" class="ln"/><circle cx="37" cy="32" r="3.5"/><rect x="80" y="10" width="34" height="44" rx="8"/><circle cx="97" cy="30" r="10"/><path d="M97 23v7l4 3M88 46h18" class="ln"/></svg>',
 };
@@ -457,12 +461,9 @@ add(
 // INDUSTRY PAGES
 for (const s of INDUSTRIES) {
   const p = `/industries/${s.slug}/`;
-  const media =
-    s.slug === "painting-contractor-website-design"
-      ? `<div class="compare" style="--cmp:50%"><img src="/assets/img/after-1600.webp" alt="Home exterior after renovation" loading="lazy" width="1600" height="900"><div class="compare-before"><img src="/assets/img/before-1600.webp" alt="The same home before renovation" loading="lazy" width="1600" height="900"></div><span class="compare-line" aria-hidden="true"></span><span class="tag tag--l">Before</span><span class="tag tag--r">After</span><input type="range" min="0" max="100" value="50" aria-label="Compare before and after" data-compare></div>`
-      : s.image
-        ? img(s.image, `${s.name} website example photo`, "ind-hero-img")
-        : `<div class="device device--tablet"><div class="device-screen"><video class="loop" muted playsinline loop preload="none" poster="/assets/img/services-poster.webp" data-autoplay><source src="/assets/video/services-scrub.mp4" type="video/mp4"></video></div></div>`;
+  const media = s.image
+    ? img(s.image, `${s.name} website example photo`, "ind-hero-img")
+    : `<div class="ind-hero-gfx ind-img--gfx" aria-hidden="true">${GFX[s.graphic] || GFX.truck}</div>`;
   add(
     p,
     layout({

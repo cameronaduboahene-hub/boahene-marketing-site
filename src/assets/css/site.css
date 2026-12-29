@@ -447,3 +447,5 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .ind-img--gfx svg { width: 46%; fill: rgba(162, 188, 255, 0.12); stroke: var(--blue3); stroke-width: 2.2; stroke-linejoin: round; filter: drop-shadow(0 0 24px rgba(47, 107, 255, 0.5)); }
 .ind-img--gfx svg .ln { stroke-linecap: round; opacity: 0.6; }
 .ind-img--gfx svg circle { fill: var(--ink); }
+.ind-hero-gfx { aspect-ratio: 4 / 3; border-radius: 22px; border: 1px solid var(--line2); overflow: hidden; box-shadow: 0 50px 100px -40px rgba(47, 107, 255, 0.45); }
+.ind-hero-gfx svg { width: 58%; }
