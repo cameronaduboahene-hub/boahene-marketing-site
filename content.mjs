@@ -4,8 +4,11 @@ export const SITE = {
   name: "Boahene Marketing",
   url: (process.env.SITE_URL || "https://boahene-marketing.vercel.app").replace(/\/$/, ""),
   tagline: "Building digital experiences that move businesses forward.",
-  // PLACEHOLDER: replace with the real business inbox before launch.
-  email: "hello@boahenemarketing.com",
+  email: "BoaheneMarketing@gmail.com",
+  phone: "(404) 808-2023",
+  phoneE164: "+14048082023",
+  city: "Atlanta",
+  region: "GA",
   areaServed: "United States",
   social: [
     // Add real profile URLs here; empty entries are not rendered.
@@ -22,6 +25,19 @@ const commonProcess = [
   ["Launch", "Your website goes live, giving your business a stronger online presence."],
 ];
 export const PROCESS = commonProcess;
+
+// About the owner. Text is Cameron's own, from the previous Boahene Marketing site.
+export const FOUNDER = {
+  name: "Cameron Adu-Boahene",
+  role: "Founder and lead designer",
+  photo: "/assets/img/cameron-adu-boahene.webp",
+  headline: "You work with the person who designs it.",
+  bio: [
+    "I'm Cameron Adu-Boahene. I founded Boahene Marketing in Atlanta in 2026 after years of designing websites, graphics and video.",
+    "My parents came to the United States from Ghana, and watching them build a life here taught me what showing up every day looks like. I bring that to the people I build for.",
+    "There is no account manager and no handoff. When you call, I answer.",
+  ],
+};
 
 export const SERVICES = [
   {
@@ -189,6 +205,7 @@ export const SERVICES = [
 export const INDUSTRIES = [
   {
     slug: "landscaping-website-design",
+    card: "Photo-led sites that sell the finished yard and fill your consultation calendar.",
     name: "Landscaping",
     trade: "landscaping companies",
     title: "Landscaping Website Design",
@@ -213,6 +230,7 @@ export const INDUSTRIES = [
   },
   {
     slug: "construction-contractor-website-design",
+    card: "Credential-first sites that win bid requests from homeowners and commercial clients.",
     name: "Construction",
     trade: "construction contractors",
     title: "Construction Company Website Design",
@@ -237,6 +255,7 @@ export const INDUSTRIES = [
   },
   {
     slug: "hvac-website-design",
+    card: "Service-call sites with click-to-call, booking and emergency messaging up front.",
     name: "HVAC",
     trade: "HVAC companies",
     title: "HVAC Website Design",
@@ -246,7 +265,7 @@ export const INDUSTRIES = [
     h1: "HVAC website design built for service calls",
     intro:
       "When the heat or air goes out, customers want help fast. We build HVAC websites that put your phone number, booking and emergency service front and center on every screen.",
-    image: "level",
+    image: "hvac",
     needs: [
       ["Click-to-call and booking", "Visible on every page and always one tap away on mobile."],
       ["Emergency service messaging", "Clear after-hours information for urgent repairs."],
@@ -261,6 +280,7 @@ export const INDUSTRIES = [
   },
   {
     slug: "painting-contractor-website-design",
+    card: "Polished sites with before and after galleries that book in-home estimates.",
     name: "Painting",
     trade: "painting contractors",
     title: "Painting Contractor Website Design",
@@ -270,7 +290,7 @@ export const INDUSTRIES = [
     h1: "Website design for painting contractors",
     intro:
       "Painting is about care and detail, and your website should feel the same. We build polished sites with before and after galleries and a simple way to book an estimate.",
-    image: "before",
+    image: "after",
     needs: [
       ["Before and after comparisons", "Interactive comparisons that show the difference your crew makes."],
       ["Interior and exterior paths", "Separate pages so each customer finds relevant work quickly."],
@@ -285,6 +305,7 @@ export const INDUSTRIES = [
   },
   {
     slug: "junk-removal-website-design",
+    card: "Mobile-first booking flows with clear pricing guides for same-day pickups.",
     name: "Junk Removal",
     trade: "junk removal companies",
     title: "Junk Removal Website Design",
@@ -309,6 +330,7 @@ export const INDUSTRIES = [
   },
   {
     slug: "home-improvement-website-design",
+    card: "Premium project showcases that attract kitchen, bath and exterior remodels.",
     name: "Home Improvement",
     trade: "home improvement and remodeling companies",
     title: "Home Improvement Website Design",

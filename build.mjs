@@ -1,7 +1,7 @@
 // Static site generator for boahenemarketing. Run: node build.mjs  → dist/
 import fs from "node:fs";
 import path from "node:path";
-import { SITE, SERVICES, INDUSTRIES, PROCESS, HOME_FAQS } from "./content.mjs";
+import { SITE, SERVICES, INDUSTRIES, PROCESS, HOME_FAQS, FOUNDER } from "./content.mjs";
 import { ARTICLES } from "./articles.mjs";
 
 const ROOT = path.dirname(new URL(import.meta.url).pathname);
@@ -28,7 +28,10 @@ const ORG = {
     "Digital marketing and web design agency helping small and medium-sized businesses build a powerful online presence, attract more customers and grow.",
   slogan: SITE.tagline,
   email: SITE.email,
-  areaServed: { "@type": "Country", name: SITE.areaServed },
+  telephone: SITE.phoneE164,
+  address: { "@type": "PostalAddress", addressLocality: SITE.city, addressRegion: SITE.region, addressCountry: "US" },
+  areaServed: [{ "@type": "City", name: `${SITE.city}, ${SITE.region}` }, { "@type": "Country", name: SITE.areaServed }],
+  founder: { "@type": "Person", "@id": abs("/about/#founder"), name: FOUNDER.name, jobTitle: FOUNDER.role, image: abs(FOUNDER.photo), worksFor: { "@id": abs("/#organization") } },
   knowsAbout: [
     "Web design",
     "Website redesign",
@@ -125,7 +128,7 @@ function footer() {
       <li><a href="/about/">About</a></li><li><a href="/work/">Portfolio</a></li><li><a href="/process/">Process</a></li>
       <li><a href="/resources/">Resources</a></li><li><a href="/contact/">Contact</a></li><li><a href="/privacy/">Privacy</a></li></ul>
       <p class="foot-h foot-h--gap">Contact</p>
-      <ul><li><a href="mailto:${SITE.email}">${SITE.email}</a></li><li>Serving businesses across the United States</li></ul>
+      <ul><li><a href="tel:${SITE.phoneE164}">${SITE.phone}</a></li><li><a href="mailto:${SITE.email}">${SITE.email}</a></li><li>Based in ${SITE.city}, ${SITE.region}. Serving businesses across the United States.</li></ul>
       ${social.length ? `<ul class="foot-social">${social.map((s) => `<li><a href="${esc(s.href)}" rel="noopener" target="_blank">${esc(s.label)}</a></li>`).join("")}</ul>` : ""}
     </div>
   </div>
@@ -217,6 +220,15 @@ function processBlock() {
   </ol></div></section>`;
 }
 
+function founderBlock(headingTag = "h2", withLink = true) {
+  return `<section class="sec founder" id="founder" aria-labelledby="founder-h"><div class="shell founder-grid">
+  <figure class="founder-photo"><img src="${FOUNDER.photo}" width="440" height="550" loading="lazy" decoding="async" alt="${esc(FOUNDER.name)}, ${esc(FOUNDER.role.toLowerCase())} of ${SITE.name}"><figcaption><b>${esc(FOUNDER.name)}</b><span>${esc(FOUNDER.role)}</span></figcaption></figure>
+  <div class="founder-copy"><p class="kicker">About me</p><${headingTag} id="founder-h" class="h2" data-reveal>${esc(FOUNDER.headline)}</${headingTag}>
+  ${FOUNDER.bio.map((b) => `<p class="founder-p">${esc(b)}</p>`).join("")}
+  <div class="actions"><a class="btn-primary" href="/contact/">Work with Cameron ${ICON.arrow}</a><a class="btn-ghost" href="tel:${SITE.phoneE164}">Call ${SITE.phone}</a>${withLink ? `<a class="link-arrow founder-more" href="/about/">More about Boahene Marketing ${ICON.arrow}</a>` : ""}</div></div>
+  </div></section>`;
+}
+
 function contactForm(id = "contact") {
   const svc = [...SERVICES.map((s) => s.name), "Not sure yet"];
   const budgets = ["Under $1,500", "$1,500 to $3,000", "$3,000 to $6,000", "$6,000+", "Not sure yet"];
@@ -250,7 +262,7 @@ function contactSection() {
   <div><p class="kicker">Contact</p><h2 id="contact-h" class="h2" data-reveal>Let's Build Something Great.</h2>
   <p class="lede">Tell us about your business and what you want your website to do. We review every inquiry and reply within one business day with next steps.</p>
   <ol class="next-steps"><li><b>Send your details</b><span>A few basics about your business and goals.</span></li><li><b>Free consultation</b><span>A short call to understand what you need.</span></li><li><b>Clear proposal</b><span>Scope, timeline and price, with no obligation.</span></li></ol>
-  <p class="direct">Prefer email? <a class="link" href="mailto:${SITE.email}">${SITE.email}</a></p></div>
+  <p class="direct">Prefer to talk? Call or text <a class="link" href="tel:${SITE.phoneE164}">${SITE.phone}</a> or email <a class="link" href="mailto:${SITE.email}">${SITE.email}</a>.</p></div>
   <div class="card-form">${contactForm()}</div></div></section>`;
 }
 
@@ -263,7 +275,9 @@ const serviceCards = (list = SERVICES, h = "h3") =>
 
 const industryCards = () =>
   `<ul class="ind-grid">${INDUSTRIES.map(
-    (s) => `<li class="ind"><a href="/industries/${s.slug}/">${s.image ? img(s.image, `${s.name} project example`, "ind-img") : '<span class="ind-img ind-img--gfx" aria-hidden="true"></span>'}<span class="ind-body"><span class="tag">${esc(s.name)}</span><h3>${esc(s.title)}</h3><span class="more">View ${ICON.diag}</span></span></a></li>`,
+    (s, i) => `<li class="ind"><a href="/industries/${s.slug}/" aria-label="${esc(s.title)}"><span class="ind-media">${
+      s.image ? img(s.image, `${s.name} professional at work`, "ind-img") : '<span class="ind-img ind-img--gfx" aria-hidden="true"><svg viewBox="0 0 120 64"><rect x="4" y="12" width="70" height="38" rx="4"/><path d="M74 24h22l16 14v12H74z"/><circle cx="26" cy="54" r="8"/><circle cx="92" cy="54" r="8"/><path d="M14 22h22M14 30h34M14 38h18" class="ln"/></svg></span>'
+    }<span class="ind-num" aria-hidden="true">0${i + 1}</span></span><span class="ind-body"><span class="ind-trade">${esc(s.name)}</span><h3>${esc(s.title)}</h3><p>${esc(s.card)}</p><span class="ind-link">Explore ${esc(s.name === s.name.toUpperCase() ? s.name : s.name.toLowerCase())} websites ${ICON.arrow}</span></span></a></li>`,
   ).join("")}</ul>`;
 
 /* ------------------------------------------------------------------ pages */
@@ -363,6 +377,7 @@ add(
   </ul></div>
 </div></section>
 
+${founderBlock()}
 ${processBlock()}
 ${faqBlock(HOME_FAQS)}
 ${ctaBand()}
@@ -510,10 +525,15 @@ add(
     active: "about",
     title: "About Boahene Marketing | Web Design and Digital Marketing Agency",
     desc: "Boahene Marketing is a web design and digital marketing agency helping small and medium-sized businesses build a powerful online presence and grow.",
-    ld: [breadcrumb([["Home", "/"], ["About", "/about/"]])],
+    ld: [
+      breadcrumb([["Home", "/"], ["About", "/about/"]]),
+      { "@type": "AboutPage", name: "About Boahene Marketing", url: abs("/about/"), about: { "@id": ORG["@id"] } },
+      { "@type": "Person", "@id": abs("/about/#founder"), name: FOUNDER.name, jobTitle: FOUNDER.role, image: abs(FOUNDER.photo), description: FOUNDER.bio.join(" "), worksFor: { "@id": ORG["@id"] }, homeLocation: { "@type": "Place", name: `${SITE.city}, ${SITE.region}` } },
+    ],
     body: `${crumbs([["Home", "/"], ["About", "/about/"]])}
 <section class="page-hero"><div class="shell"><p class="kicker">About</p><h1 class="h1 h1--page" data-reveal>We Don't Just Build Websites. We Build Opportunities.</h1>
-<p class="lede lede--lg">Boahene Marketing is a digital marketing and web design agency for small and medium-sized businesses. We help companies establish a powerful online presence, attract more customers and grow their revenue.</p></div></section>
+<p class="lede lede--lg">Boahene Marketing is a web design and digital marketing studio based in Atlanta, Georgia, helping small and medium-sized businesses across the United States establish a powerful online presence, attract more customers and grow.</p></div></section>
+${founderBlock("h2", false)}
 <section class="sec sec--tight"><div class="shell prose-grid"><h2 class="h2 h2--sm">What we believe</h2><div class="prose">
 <p>Small businesses deserve the same quality of website as the biggest names in their market. A well-designed site earns trust before the first phone call, and for many local customers it is the deciding factor.</p>
 <p>We combine premium design with practical marketing. Every decision, from the headline to the placement of a button, is made to help a real customer take the next step.</p>
