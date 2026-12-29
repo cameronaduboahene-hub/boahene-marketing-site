@@ -265,7 +265,8 @@ export const INDUSTRIES = [
     h1: "HVAC website design built for service calls",
     intro:
       "When the heat or air goes out, customers want help fast. We build HVAC websites that put your phone number, booking and emergency service front and center on every screen.",
-    image: "hvac",
+    image: null,
+    graphic: "hvac",
     needs: [
       ["Click-to-call and booking", "Visible on every page and always one tap away on mobile."],
       ["Emergency service messaging", "Clear after-hours information for urgent repairs."],
@@ -316,6 +317,7 @@ export const INDUSTRIES = [
     intro:
       "Junk removal customers want it gone quickly and want to know the price. We build mobile-first websites with simple pricing guides and a booking flow that takes under a minute.",
     image: null,
+    graphic: "truck",
     needs: [
       ["Mobile booking flow", "Book a pickup or request a quote in a few taps."],
       ["Pricing guide", "Explain how pricing works by load size so customers know what to expect."],

@@ -273,10 +273,15 @@ const serviceCards = (list = SERVICES, h = "h3") =>
     )
     .join("")}</ul>`;
 
+const GFX = {
+  truck: '<svg viewBox="0 0 120 64"><rect x="4" y="12" width="70" height="38" rx="4"/><path d="M74 24h22l16 14v12H74z"/><circle cx="26" cy="54" r="8"/><circle cx="92" cy="54" r="8"/><path d="M14 22h22M14 30h34M14 38h18" class="ln"/></svg>',
+  hvac: '<svg viewBox="0 0 120 64"><rect x="6" y="6" width="62" height="52" rx="5"/><circle cx="37" cy="32" r="17"/><path d="M37 15v34M20 32h34M25 20l24 24M49 20 25 44" class="ln"/><circle cx="37" cy="32" r="3.5"/><rect x="80" y="10" width="34" height="44" rx="8"/><circle cx="97" cy="30" r="10"/><path d="M97 23v7l4 3M88 46h18" class="ln"/></svg>',
+};
+
 const industryCards = () =>
   `<ul class="ind-grid">${INDUSTRIES.map(
     (s, i) => `<li class="ind"><a href="/industries/${s.slug}/" aria-label="${esc(s.title)}"><span class="ind-media">${
-      s.image ? img(s.image, `${s.name} professional at work`, "ind-img") : '<span class="ind-img ind-img--gfx" aria-hidden="true"><svg viewBox="0 0 120 64"><rect x="4" y="12" width="70" height="38" rx="4"/><path d="M74 24h22l16 14v12H74z"/><circle cx="26" cy="54" r="8"/><circle cx="92" cy="54" r="8"/><path d="M14 22h22M14 30h34M14 38h18" class="ln"/></svg></span>'
+      s.image ? img(s.image, `${s.name} professional at work`, "ind-img") : `<span class="ind-img ind-img--gfx" aria-hidden="true">${GFX[s.graphic] || GFX.truck}</span>`
     }<span class="ind-num" aria-hidden="true">0${i + 1}</span></span><span class="ind-body"><span class="ind-trade">${esc(s.name)}</span><h3>${esc(s.title)}</h3><p>${esc(s.card)}</p><span class="ind-link">Explore ${esc(s.name === s.name.toUpperCase() ? s.name : s.name.toLowerCase())} websites ${ICON.arrow}</span></span></a></li>`,
   ).join("")}</ul>`;
 
