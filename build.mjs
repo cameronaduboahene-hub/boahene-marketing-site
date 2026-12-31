@@ -1,7 +1,7 @@
 // Static site generator for boahenemarketing. Run: node build.mjs  → dist/
 import fs from "node:fs";
 import path from "node:path";
-import { SITE, SERVICES, INDUSTRIES, PROCESS, HOME_FAQS, FOUNDER } from "./content.mjs";
+import { SITE, SERVICES, INDUSTRIES, PROCESS, HOME_FAQS, FOUNDER, CLIENT_WORK, REVIEWS } from "./content.mjs";
 import { ARTICLES } from "./articles.mjs";
 
 const ROOT = path.dirname(new URL(import.meta.url).pathname);
@@ -15,7 +15,7 @@ fs.cpSync(path.join(ROOT, "src"), DIST, { recursive: true });
 const esc = (s) =>
   String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 const abs = (p) => SITE.url + p;
-const sameAs = SITE.social.filter((s) => s.href).map((s) => s.href);
+const sameAs = [SITE.gbp, ...SITE.social.filter((s) => s.href).map((s) => s.href)].filter(Boolean);
 
 const ORG = {
   "@type": "ProfessionalService",
@@ -128,7 +128,7 @@ function footer() {
       <li><a href="/about/">About</a></li><li><a href="/work/">Portfolio</a></li><li><a href="/process/">Process</a></li>
       <li><a href="/resources/">Resources</a></li><li><a href="/contact/">Contact</a></li><li><a href="/privacy/">Privacy</a></li></ul>
       <p class="foot-h foot-h--gap">Contact</p>
-      <ul><li><a href="tel:${SITE.phoneE164}">${SITE.phone}</a></li><li><a href="mailto:${SITE.email}">${SITE.email}</a></li><li>Based in ${SITE.city}, ${SITE.region}. Serving businesses across the United States.</li></ul>
+      <ul><li><a href="tel:${SITE.phoneE164}">${SITE.phone}</a></li><li><a href="mailto:${SITE.email}">${SITE.email}</a></li><li><a href="${SITE.gbp}" target="_blank" rel="noopener">Google Business Profile</a></li><li>Based in ${SITE.city}, ${SITE.region}. Serving businesses across the United States.</li></ul>
       ${social.length ? `<ul class="foot-social">${social.map((s) => `<li><a href="${esc(s.href)}" rel="noopener" target="_blank">${esc(s.label)}</a></li>`).join("")}</ul>` : ""}
     </div>
   </div>
@@ -229,6 +229,38 @@ function founderBlock(headingTag = "h2", withLink = true) {
   </div></section>`;
 }
 
+const STAR = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="m10 1.6 2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg>';
+
+function workShowcase(list = CLIENT_WORK, headingTag = "h3") {
+  return `<ul class="cw-grid">${list
+    .map(
+      (w, i) => `<li class="cw${i === 0 ? " cw--lead" : ""}">
+    <div class="cw-media" aria-hidden="true">
+      <div class="cw-desk"><div class="cw-bar"><i></i><i></i><i></i><span>${esc(w.url.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, ""))}</span></div><img src="/assets/img/work/${w.img}-desktop.webp" alt="" loading="lazy" decoding="async" width="1200" height="750"></div>
+      <div class="cw-phone"><img src="/assets/img/work/${w.img}-mobile.webp" alt="" loading="lazy" decoding="async" width="400" height="866"></div>
+    </div>
+    <div class="cw-body"><p class="cw-meta"><span class="tag">${esc(w.industry)}</span><span>${esc(w.location)}</span></p>
+      <${headingTag}>${esc(w.name)}</${headingTag}><p>${esc(w.summary)}</p>
+      <a class="link-arrow" href="${esc(w.url)}" target="_blank" rel="noopener">Visit the live site<span class="sr-only"> for ${esc(w.name)} (opens in a new tab)</span> ${ICON.diag}</a></div>
+  </li>`,
+    )
+    .join("")}</ul>`;
+}
+
+function reviewsBlock() {
+  const has = REVIEWS.length > 0;
+  const cards = REVIEWS.map(
+    (r) => `<li class="rv"><div class="rv-stars" aria-label="${r.rating} out of 5 stars">${STAR.repeat(r.rating)}</div><blockquote><p>${esc(r.text)}</p></blockquote>
+    <p class="rv-who"><b>${esc(r.name)}</b>${r.business ? `<span>${esc(r.business)}</span>` : ""}${r.date ? `<time datetime="${r.date}">${r.date}</time>` : ""}</p></li>`,
+  ).join("");
+  return `<section class="sec reviews" id="reviews" aria-labelledby="rv-h"><div class="shell">
+  <div class="sec-head rv-head"><div><p class="kicker">Testimonials</p><h2 id="rv-h" class="h2" data-reveal>What clients say about working with Boahene Marketing.</h2></div>
+  <div class="rv-google"><span class="rv-g" aria-hidden="true">G</span><div><b>Reviews on Google</b><span>Verified on our Google Business Profile</span></div></div></div>
+  ${has ? `<ul class="rv-grid">${cards}</ul>` : `<div class="rv-empty"><p>Read reviews from real clients on our Google Business Profile, or share your own experience.</p></div>`}
+  <div class="actions"><a class="btn-primary" href="${SITE.gbp}" target="_blank" rel="noopener">Read our Google reviews ${ICON.diag}</a><a class="btn-ghost" href="${SITE.gbp}" target="_blank" rel="noopener">Leave a review</a></div>
+  </div></section>`;
+}
+
 function contactForm(id = "contact") {
   const svc = [...SERVICES.map((s) => s.name), "Not sure yet"];
   const budgets = ["Under $1,500", "$1,500 to $3,000", "$3,000 to $6,000", "$6,000+", "Not sure yet"];
@@ -262,7 +294,7 @@ function contactSection() {
   <div><p class="kicker">Contact</p><h2 id="contact-h" class="h2" data-reveal>Let's Build Something Great.</h2>
   <p class="lede">Tell us about your business and what you want your website to do. We review every inquiry and reply within one business day with next steps.</p>
   <ol class="next-steps"><li><b>Send your details</b><span>A few basics about your business and goals.</span></li><li><b>Free consultation</b><span>A short call to understand what you need.</span></li><li><b>Clear proposal</b><span>Scope, timeline and price, with no obligation.</span></li></ol>
-  <p class="direct">Prefer to talk? Call or text <a class="link" href="tel:${SITE.phoneE164}">${SITE.phone}</a> or email <a class="link" href="mailto:${SITE.email}">${SITE.email}</a>.</p></div>
+  <p class="direct">Prefer to talk? Call or text <a class="link" href="tel:${SITE.phoneE164}">${SITE.phone}</a> or email <a class="link" href="mailto:${SITE.email}">${SITE.email}</a>. You can also <a class="link" href="${SITE.gbp}" target="_blank" rel="noopener">find us on Google</a>.</p></div>
   <div class="card-form">${contactForm()}</div></div></section>`;
 }
 
@@ -355,6 +387,14 @@ add(
   <p class="lede">We know how homeowners choose a contractor, so every site is designed around the way your customers decide to call.</p></div>
   ${industryCards()}
 </div></section>
+
+<section class="sec work-home" aria-labelledby="cw-h"><div class="shell">
+  <div class="sec-head"><p class="kicker">Recent work</p><h2 id="cw-h" class="h2" data-reveal>Websites we've built for real local businesses.</h2>
+  <p class="lede">Every one of these is live, designed and built by Cameron for a home service business. <a class="link" href="/work/">See the full portfolio</a>.</p></div>
+  ${workShowcase(CLIENT_WORK.slice(0, 3))}
+</div></section>
+
+${reviewsBlock()}
 
 <section class="sec promo" aria-labelledby="promo-h"><div class="shell promo-grid">
   <div class="promo-video"><video controls muted playsinline loop preload="none" poster="/assets/img/promo-poster.webp" data-autoplay><source src="/assets/video/promo.mp4" type="video/mp4"></video>
@@ -493,33 +533,22 @@ ${ctaBand(`Ready for a website that wins more ${s.name.toLowerCase()} jobs?`)}`,
 }
 
 // WORK
-const WORK = [
-  ["Evergreen Ridge Landscaping", "Landscaping", "aerial", "A photo-led site that sells the feeling of a finished outdoor space, with a persistent quote request on every page."],
-  ["Ironline Builders", "Construction", "saw", "A bold, credential-first contractor site with project types and a structured bid request."],
-  ["Northwind Heating & Air", "HVAC", "level", "A service-call site with click-to-call, booking and emergency messaging always within reach."],
-  ["Fine Line Painting Co.", "Painting", "before", "An editorial site anchored by an interactive before and after comparison."],
-  ["ClearOut Haulers", "Junk Removal", null, "A mobile-first booking flow with a load-size pricing guide and three-step explainer."],
-  ["Hearthstone Home Remodeling", "Home Improvement", "golden", "A premium remodeling site with cinematic project film and guided consultation requests."],
-];
 add(
   "/work/",
   layout({
     path: "/work/",
     active: "work",
-    title: "Portfolio: Website Concepts for Home Service Businesses | Boahene Marketing",
-    desc: "Website concepts by Boahene Marketing for landscaping, construction, HVAC, painting, junk removal and home improvement companies.",
-    ld: [breadcrumb([["Home", "/"], ["Portfolio", "/work/"]])],
+    title: "Portfolio: Websites for HVAC, Remodeling, Concrete and Junk Removal Companies | Boahene Marketing",
+    desc: "Live websites designed and built by Boahene Marketing for HVAC, remodeling, concrete, handyman and junk removal companies.",
+    ld: [
+      breadcrumb([["Home", "/"], ["Portfolio", "/work/"]]),
+      { "@type": "CollectionPage", name: "Boahene Marketing portfolio", url: abs("/work/"), hasPart: CLIENT_WORK.map((w) => ({ "@type": "WebSite", name: w.name, url: w.url, creator: { "@id": ORG["@id"] } })) },
+    ],
     body: `${crumbs([["Home", "/"], ["Portfolio", "/work/"]])}
 <section class="page-hero"><div class="shell"><p class="kicker">Portfolio</p><h1 class="h1 h1--page" data-reveal>Digital Experiences Built to Make Businesses Stand Out.</h1>
-<p class="lede lede--lg">Concept builds for the home service industries we know best. Each is designed around how that customer decides to call.</p></div></section>
-<section class="sec sec--tight"><div class="shell">
-<div class="device device--laptop device--wide"><div class="device-screen"><video class="loop" muted playsinline loop preload="none" poster="/assets/img/showcase-poster.webp" data-autoplay><source src="/assets/video/showcase-scrub.mp4" type="video/mp4"></video></div><div class="device-base"></div></div>
-<ul class="work-grid">${WORK.map(
-      ([n, ind, im, d]) =>
-        `<li class="work" data-tilt>${im ? img(im, `${ind} concept website imagery`, "work-img") : '<span class="work-img work-img--gfx" aria-hidden="true"><b>You point.<br>We haul.</b></span>'}<div class="work-body"><span class="tag">${ind}</span><h2>${n}</h2><p>${d}</p><a class="link-arrow" href="/industries/${INDUSTRIES.find((x) => x.name === ind).slug}/">${ind} websites ${ICON.arrow}</a></div></li>`,
-    ).join("")}</ul>
-<p class="note">These are concept projects created to show our approach for each industry. They are not client case studies.</p>
-</div></section>${ctaBand()}`,
+<p class="lede lede--lg">Live websites designed and built for home service businesses. Each one is built around how that company's customers decide to call.</p></div></section>
+<section class="sec sec--tight"><div class="shell">${workShowcase(CLIENT_WORK, "h2")}</div></section>
+${reviewsBlock()}${ctaBand()}`,
   }),
 );
 
@@ -540,6 +569,7 @@ add(
 <section class="page-hero"><div class="shell"><p class="kicker">About</p><h1 class="h1 h1--page" data-reveal>We Don't Just Build Websites. We Build Opportunities.</h1>
 <p class="lede lede--lg">Boahene Marketing is a web design and digital marketing studio based in Atlanta, Georgia, helping small and medium-sized businesses across the United States establish a powerful online presence, attract more customers and grow.</p></div></section>
 ${founderBlock("h2", false)}
+${reviewsBlock()}
 <section class="sec sec--tight"><div class="shell prose-grid"><h2 class="h2 h2--sm">What we believe</h2><div class="prose">
 <p>Small businesses deserve the same quality of website as the biggest names in their market. A well-designed site earns trust before the first phone call, and for many local customers it is the deciding factor.</p>
 <p>We combine premium design with practical marketing. Every decision, from the headline to the placement of a button, is made to help a real customer take the next step.</p>

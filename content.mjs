@@ -7,6 +7,8 @@ export const SITE = {
   email: "BoaheneMarketing@gmail.com",
   phone: "(404) 808-2023",
   phoneE164: "+14048082023",
+  // Google Business Profile (resolved from the share link Cameron provided).
+  gbp: "https://www.google.com/search?kgmid=/g/11zbh0hh_1",
   city: "Atlanta",
   region: "GA",
   areaServed: "United States",
@@ -369,3 +371,52 @@ export const HOME_FAQS = [
   ["How long does it take to build a website?", "Most small business websites take a few weeks from discovery to launch. You get a timeline before work starts."],
   ["Will my website be mobile-friendly and SEO-ready?", "Yes. Every site is designed mobile-first and built with SEO foundations, including fast loading, clean structure and structured data."],
 ];
+
+
+// Real client websites built by Boahene Marketing. Screenshots live in src/assets/img/work/.
+export const CLIENT_WORK = [
+  {
+    img: "icebox",
+    name: "Icebox Heating & Cooling",
+    industry: "HVAC",
+    location: "Central Kentucky",
+    url: "https://www.iceboxheatingcooling.com/",
+    summary: "Residential HVAC repair, maintenance and installation site with click-to-call, free estimate requests and service areas across Central Kentucky.",
+  },
+  {
+    img: "uwharrie",
+    name: "Uwharrie Pro Builders and Renovations",
+    industry: "Home Improvement",
+    location: "Biscoe, NC",
+    url: "https://www.uwharrieprobuilders.com/",
+    summary: "Remodeling site for kitchens, baths, flooring, roofing and decks across Biscoe and Moore County, built around free estimate requests.",
+  },
+  {
+    img: "dualm",
+    name: "Dual M Concrete Services LLC",
+    industry: "Concrete",
+    location: "Residential and commercial",
+    url: "https://www.dualmconcrete.com/",
+    summary: "Concrete contractor site for driveways, patios, foundations and stamped concrete, with a clear path to a free estimate.",
+  },
+  {
+    img: "hardhands",
+    name: "Hard Hands Renovations LLC",
+    industry: "Handyman",
+    location: "Granite Falls, NC",
+    url: "https://hardhandsrenovationsllc.com/",
+    summary: "Handyman and repair site for Granite Falls and the Catawba Valley, with a tap-to-call number and quick quote requests.",
+  },
+  {
+    img: "baxter",
+    name: "Baxter Boys Junk Removal",
+    industry: "Junk Removal",
+    location: "Bartow County, GA",
+    url: "https://www.baxterboysjunkremoval.com/",
+    summary: "Junk removal and dumpster rental site with same-day availability messaging and a fast free quote path.",
+  },
+];
+
+// Google reviews, copied word for word. Leave empty until real review text is added.
+// Format: { name: "Reviewer name", rating: 5, date: "2026-12-01", text: "Exact review text", business: "Optional client business" }
+export const REVIEWS = [];
